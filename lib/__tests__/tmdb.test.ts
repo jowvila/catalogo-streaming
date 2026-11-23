@@ -2,6 +2,7 @@ import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import {
   getDetails,
   getPopular,
+  getTrending,
   getWatchProviders,
   posterUrl,
 } from "@/lib/tmdb";
@@ -58,6 +59,40 @@ test("getPopular monta a URL com region=BR, language=pt-BR e Bearer", async () =
     overview: "Uma sinopse.",
     year: "2020",
   });
+});
+
+test("getTrending busca /trending/all/week e mapeia só filmes e séries", async () => {
+  const fetchMock = mockFetchOnce({
+    results: [
+      {
+        id: 10,
+        media_type: "movie",
+        title: "Filme Novo",
+        poster_path: "/p.jpg",
+        backdrop_path: "/b.jpg",
+        overview: "x",
+        release_date: "2026-01-01",
+      },
+      {
+        id: 20,
+        media_type: "tv",
+        name: "Série Nova",
+        poster_path: "/q.jpg",
+        backdrop_path: "/c.jpg",
+        overview: "y",
+        first_air_date: "2026-02-02",
+      },
+      { id: 30, media_type: "person", name: "Alguém" },
+    ],
+  });
+  const items = await getTrending();
+  const [url] = fetchMock.mock.calls[0];
+  expect(String(url)).toContain("/trending/all/week");
+  expect(String(url)).toContain("language=pt-BR");
+  expect(items.map((i) => i.id)).toEqual([10, 20]);
+  expect(items[0].mediaType).toBe("movie");
+  expect(items[1].mediaType).toBe("tv");
+  expect(items[1].title).toBe("Série Nova");
 });
 
 test("getWatchProviders retorna só flatrate do BR mapeado para Provider[]", async () => {

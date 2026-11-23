@@ -80,6 +80,17 @@ export async function getPopular(media: MediaType): Promise<CatalogItem[]> {
   return data.results.map((raw) => toCatalogItem(raw, media));
 }
 
+export async function getTrending(
+  window: "day" | "week" = "week",
+): Promise<CatalogItem[]> {
+  const data = await tmdbGet<{ results: RawItem[] }>(
+    `/trending/all/${window}`,
+  );
+  return data.results
+    .filter((raw) => raw.media_type === "movie" || raw.media_type === "tv")
+    .map((raw) => toCatalogItem(raw, raw.media_type as MediaType));
+}
+
 export async function searchMulti(query: string): Promise<CatalogItem[]> {
   if (!query.trim()) return [];
   const data = await tmdbGet<{ results: RawItem[] }>("/search/multi", {
