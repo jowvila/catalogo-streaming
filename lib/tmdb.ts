@@ -1,4 +1,5 @@
 import "server-only";
+import { posterUrl } from "./images";
 import type {
   CatalogItem,
   MediaType,
@@ -7,8 +8,9 @@ import type {
 } from "./tmdb-types";
 import { TmdbError } from "./tmdb-types";
 
+export { posterUrl };
+
 const BASE = "https://api.themoviedb.org/3";
-const IMAGE_BASE = "https://image.tmdb.org/t/p";
 
 interface RawItem {
   id: number;
@@ -131,8 +133,4 @@ export async function getWatchProviders(
     name: provider.provider_name,
     logoPath: provider.logo_path ?? null,
   }));
-}
-
-export function posterUrl(path: string | null, size = "w500"): string | null {
-  return path ? `${IMAGE_BASE}/${size}${path}` : null;
 }

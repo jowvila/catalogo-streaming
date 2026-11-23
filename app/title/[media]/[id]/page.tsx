@@ -2,7 +2,8 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import JustWatchAttribution from "@/components/JustWatchAttribution";
 import ProviderList from "@/components/ProviderList";
-import { getDetails, getWatchProviders, posterUrl } from "@/lib/tmdb";
+import { posterUrl } from "@/lib/images";
+import { getDetails, getWatchProviders } from "@/lib/tmdb";
 import type { MediaType } from "@/lib/tmdb-types";
 
 export const dynamic = "force-dynamic";
@@ -26,8 +27,8 @@ export default async function TitlePage({
   const backdrop = posterUrl(details.backdropPath, "w1280");
 
   return (
-    <div className="pb-12">
-      <div className="relative min-h-[38vh] sm:min-h-[52vh]">
+    <div className="pb-16">
+      <div className="relative min-h-[46vh] overflow-hidden sm:min-h-[62vh]">
         {backdrop && (
           <Image
             src={backdrop}
@@ -38,37 +39,52 @@ export default async function TitlePage({
             className="object-cover object-top"
           />
         )}
-        <div className="absolute inset-0 bg-gradient-to-t from-[color:var(--background)] via-[color:var(--background)]/40 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[color:var(--background)] via-[color:var(--background)]/55 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/70 to-transparent" />
       </div>
 
-      <main className="relative z-10 mx-auto -mt-24 max-w-5xl px-4 sm:-mt-28 sm:px-6">
-        <div className="flex flex-col gap-6 sm:flex-row">
-          <div className="relative aspect-[2/3] w-32 shrink-0 overflow-hidden rounded-lg bg-zinc-800 shadow-xl sm:w-44">
+      <main className="relative z-10 mx-auto -mt-32 max-w-5xl px-4 sm:-mt-40 sm:px-6">
+        <div className="flex flex-col gap-6 sm:flex-row sm:items-end">
+          <div className="relative aspect-[2/3] w-32 shrink-0 overflow-hidden rounded-xl bg-zinc-800 shadow-2xl ring-1 ring-white/10 sm:w-48">
             {poster && (
               <Image
                 src={poster}
                 alt={details.title}
                 fill
-                sizes="176px"
+                sizes="192px"
                 className="object-cover"
               />
             )}
           </div>
-          <div className="min-w-0 sm:pt-20">
-            <h1 className="font-title text-3xl uppercase leading-none tracking-wide text-balance sm:text-5xl">
+          <div className="min-w-0 pb-2">
+            <h1 className="font-title text-3xl uppercase leading-none tracking-wide text-balance drop-shadow sm:text-5xl">
               {details.title}
-              {details.year ? ` (${details.year})` : ""}
             </h1>
-            {details.overview && (
-              <p className="mt-3 max-w-2xl text-zinc-300">{details.overview}</p>
-            )}
-            <section className="mt-6">
-              <h2 className="mb-2 text-lg font-semibold">Onde assistir</h2>
-              <ProviderList providers={providers} />
-              <JustWatchAttribution />
-            </section>
+            <div className="mt-2 flex flex-wrap items-center gap-2 text-sm text-zinc-300">
+              <span className="rounded border border-white/30 px-1.5 py-0.5 text-xs uppercase tracking-wide">
+                {mediaType === "tv" ? "Série" : "Filme"}
+              </span>
+              {details.year && (
+                <>
+                  <span className="text-zinc-500">•</span>
+                  <span>{details.year}</span>
+                </>
+              )}
+            </div>
           </div>
         </div>
+
+        {details.overview && (
+          <p className="mt-6 max-w-2xl leading-relaxed text-zinc-300">
+            {details.overview}
+          </p>
+        )}
+
+        <section className="mt-8 rounded-xl border border-white/10 bg-white/[0.03] p-5 backdrop-blur-sm">
+          <h2 className="mb-3 text-lg font-semibold">Onde assistir</h2>
+          <ProviderList providers={providers} />
+          <JustWatchAttribution />
+        </section>
       </main>
     </div>
   );

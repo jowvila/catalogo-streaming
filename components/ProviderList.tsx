@@ -1,34 +1,32 @@
 import Image from "next/image";
-import { posterUrl } from "@/lib/tmdb";
+import { posterUrl } from "@/lib/images";
 import type { Provider } from "@/lib/tmdb-types";
 
 export default function ProviderList({ providers }: { providers: Provider[] }) {
   if (providers.length === 0) {
     return (
-      <p className="text-zinc-600 dark:text-zinc-400">
-        Indisponível no Brasil por assinatura.
-      </p>
+      <p className="text-zinc-400">Indisponível no Brasil por assinatura.</p>
     );
   }
   return (
-    <ul className="flex flex-wrap gap-3">
+    <ul className="flex flex-wrap gap-2.5">
       {providers.map((provider) => {
         const logo = posterUrl(provider.logoPath, "w92");
         return (
           <li
             key={provider.id}
-            className="flex items-center gap-2 rounded-md border border-black/10 px-2 py-1 dark:border-white/15"
+            className="flex items-center gap-2 rounded-full border border-white/10 bg-white/5 py-1 pl-1 pr-3 backdrop-blur-sm"
           >
             {logo && (
               <Image
                 src={logo}
                 alt=""
-                width={24}
-                height={24}
-                className="rounded"
+                width={28}
+                height={28}
+                className="rounded-full"
               />
             )}
-            <span className="text-sm">{provider.name}</span>
+            <span className="text-sm font-medium">{provider.name}</span>
           </li>
         );
       })}

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { posterUrl } from "@/lib/tmdb";
+import { posterUrl } from "@/lib/images";
 import type { CatalogItem } from "@/lib/tmdb-types";
 
 export default function TitleCard({ item }: { item: CatalogItem }) {
