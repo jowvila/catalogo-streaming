@@ -1,4 +1,5 @@
 import Link from "next/link";
+import AuthButtons from "./AuthButtons";
 
 export default function SiteHeader() {
   return (
@@ -7,6 +8,7 @@ export default function SiteHeader() {
         <Link href="/" className="text-lg font-semibold tracking-tight">
           Catálogo de Streaming
         </Link>
+        <AuthButtons />
       </div>
     </header>
   );
