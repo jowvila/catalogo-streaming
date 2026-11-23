@@ -11,6 +11,9 @@ export default defineConfig({
   },
   resolve: {
     alias: {
+      "server-only": fileURLToPath(
+        new URL("./test/stubs/server-only.ts", import.meta.url),
+      ),
       "@": fileURLToPath(new URL("./", import.meta.url)),
     },
   },
