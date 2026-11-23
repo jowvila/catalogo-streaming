@@ -1,10 +1,26 @@
-export default function Home() {
+import SearchBar from "@/components/SearchBar";
+import TitleGrid from "@/components/TitleGrid";
+import { getPopular } from "@/lib/tmdb";
+
+export const dynamic = "force-dynamic";
+
+export default async function Home() {
+  const [movies, series] = await Promise.all([
+    getPopular("movie"),
+    getPopular("tv"),
+  ]);
+
   return (
     <main className="mx-auto max-w-5xl px-4 py-8">
-      <h1 className="text-2xl font-semibold">Catálogo de Streaming</h1>
-      <p className="mt-2 text-zinc-600 dark:text-zinc-400">
-        Em construção.
-      </p>
+      <SearchBar />
+      <section className="mt-8">
+        <h2 className="mb-3 text-xl font-semibold">Filmes populares</h2>
+        <TitleGrid items={movies} />
+      </section>
+      <section className="mt-10">
+        <h2 className="mb-3 text-xl font-semibold">Séries populares</h2>
+        <TitleGrid items={series} />
+      </section>
     </main>
   );
 }
