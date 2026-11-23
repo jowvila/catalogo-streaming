@@ -1,4 +1,3 @@
-import SearchBar from "@/components/SearchBar";
 import TitleGrid from "@/components/TitleGrid";
 import { searchMulti } from "@/lib/tmdb";
 
@@ -14,9 +13,8 @@ export default async function SearchPage({
   const results = query ? await searchMulti(query) : [];
 
   return (
-    <main className="mx-auto max-w-5xl px-4 py-8">
-      <SearchBar initialQuery={query} />
-      <h2 className="mt-6 mb-3 text-xl font-semibold">
+    <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+      <h2 className="mb-4 font-title text-2xl uppercase tracking-wide">
         {query ? `Resultados para "${query}"` : "Busque um filme ou série"}
       </h2>
       <TitleGrid items={results} />

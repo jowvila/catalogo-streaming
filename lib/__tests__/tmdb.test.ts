@@ -35,6 +35,8 @@ test("getPopular monta a URL com region=BR, language=pt-BR e Bearer", async () =
         id: 1,
         title: "Filme",
         poster_path: "/p.jpg",
+        backdrop_path: "/b.jpg",
+        overview: "Uma sinopse.",
         release_date: "2020-05-01",
       },
     ],
@@ -52,6 +54,8 @@ test("getPopular monta a URL com region=BR, language=pt-BR e Bearer", async () =
     mediaType: "movie",
     title: "Filme",
     posterPath: "/p.jpg",
+    backdropPath: "/b.jpg",
+    overview: "Uma sinopse.",
     year: "2020",
   });
 });

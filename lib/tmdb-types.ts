@@ -5,6 +5,8 @@ export interface CatalogItem {
   mediaType: MediaType;
   title: string;
   posterPath: string | null;
+  backdropPath: string | null;
+  overview: string;
   year: string | null;
 }
 
@@ -14,6 +16,7 @@ export interface TitleDetails {
   title: string;
   overview: string;
   posterPath: string | null;
+  backdropPath: string | null;
   year: string | null;
 }
 

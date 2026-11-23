@@ -18,22 +18,19 @@ export default function SearchBar({
         const q = query.trim();
         if (q) router.push(`/search?q=${encodeURIComponent(q)}`);
       }}
-      className="flex gap-2"
+      className="flex items-center gap-2 rounded-full border border-white/20 bg-black/50 px-3 py-1.5"
     >
+      <span aria-hidden="true" className="text-sm text-zinc-400">
+        ⌕
+      </span>
       <input
         type="search"
         value={query}
         onChange={(event) => setQuery(event.target.value)}
-        placeholder="Buscar filmes e séries..."
+        placeholder="Buscar"
         aria-label="Buscar filmes e séries"
-        className="w-full rounded-md border border-black/10 px-3 py-2 dark:border-white/15 dark:bg-zinc-900"
+        className="w-full bg-transparent text-sm text-white outline-none placeholder:text-zinc-500"
       />
-      <button
-        type="submit"
-        className="rounded-md bg-zinc-900 px-4 py-2 font-medium text-white dark:bg-white dark:text-zinc-900"
-      >
-        Buscar
-      </button>
     </form>
   );
 }

@@ -1,5 +1,5 @@
-import SearchBar from "@/components/SearchBar";
-import TitleGrid from "@/components/TitleGrid";
+import Hero from "@/components/Hero";
+import TitleRow from "@/components/TitleRow";
 import { getPopular } from "@/lib/tmdb";
 
 export const dynamic = "force-dynamic";
@@ -9,18 +9,15 @@ export default async function Home() {
     getPopular("movie"),
     getPopular("tv"),
   ]);
+  const featured = movies.find((m) => m.backdropPath) ?? movies[0];
 
   return (
-    <main className="mx-auto max-w-5xl px-4 py-8">
-      <SearchBar />
-      <section className="mt-8">
-        <h2 className="mb-3 text-xl font-semibold">Filmes populares</h2>
-        <TitleGrid items={movies} />
-      </section>
-      <section className="mt-10">
-        <h2 className="mb-3 text-xl font-semibold">Séries populares</h2>
-        <TitleGrid items={series} />
-      </section>
-    </main>
+    <div className="pb-12">
+      {featured && <Hero item={featured} />}
+      <div className="relative z-10 -mt-8 flex flex-col gap-6 sm:-mt-12">
+        <TitleRow title="Filmes populares" items={movies} />
+        <TitleRow title="Séries populares" items={series} />
+      </div>
+    </div>
   );
 }

@@ -8,6 +8,8 @@ const items: CatalogItem[] = [
     mediaType: "movie",
     title: "Filme A",
     posterPath: "/a.jpg",
+    backdropPath: null,
+    overview: "",
     year: "2020",
   },
   {
@@ -15,6 +17,8 @@ const items: CatalogItem[] = [
     mediaType: "tv",
     title: "Série B",
     posterPath: null,
+    backdropPath: null,
+    overview: "",
     year: "2021",
   },
 ];

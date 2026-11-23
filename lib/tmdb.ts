@@ -15,6 +15,7 @@ interface RawItem {
   title?: string;
   name?: string;
   poster_path?: string | null;
+  backdrop_path?: string | null;
   release_date?: string;
   first_air_date?: string;
   media_type?: string;
@@ -65,6 +66,8 @@ function toCatalogItem(raw: RawItem, media: MediaType): CatalogItem {
     mediaType: media,
     title: raw.title ?? raw.name ?? "",
     posterPath: raw.poster_path ?? null,
+    backdropPath: raw.backdrop_path ?? null,
+    overview: raw.overview ?? "",
     year: yearOf(raw.release_date ?? raw.first_air_date),
   };
 }
@@ -99,6 +102,7 @@ export async function getDetails(
     title: raw.title ?? raw.name ?? "",
     overview: raw.overview ?? "",
     posterPath: raw.poster_path ?? null,
+    backdropPath: raw.backdrop_path ?? null,
     year: yearOf(raw.release_date ?? raw.first_air_date),
   };
 }
