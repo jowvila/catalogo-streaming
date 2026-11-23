@@ -1,7 +1,16 @@
 # Catálogo de Streaming — Documento de Design
 
 Data: 2026-11-23
-Status: rascunho para aprovação
+Status: aprovado
+
+> **Atualização de escopo (2026-11-23):** por decisão do autor, a primeira
+> versão é **apenas catálogo/listagem** — navegar filmes e séries e ver onde
+> assistir no Brasil. **Contas, login (e-mail/Google), listas pessoais, notas e
+> banco de dados ficam para uma versão futura** (motivo: foco em aprendizado,
+> sem a complexidade de banco agora). Uma primeira implementação com Supabase +
+> login existe no histórico do git (commits de6b4a3..4305152) para retomada
+> futura. As seções abaixo descrevem a visão completa; o que for de conta/lista
+> está adiado.
 
 ## Intenção e o porquê
 
