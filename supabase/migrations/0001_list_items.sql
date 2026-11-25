@@ -44,3 +44,10 @@ as $$
     poster_path = excluded.poster_path,
     updated_at = now();
 $$;
+
+-- Privilégios para os papéis do Supabase (o RLS acima restringe as linhas por dono).
+grant usage on schema public to anon, authenticated;
+grant select, insert, update, delete on public.list_items to anon, authenticated;
+grant execute on function public.set_list_status (
+  integer, text, text, text, text
+) to anon, authenticated;
