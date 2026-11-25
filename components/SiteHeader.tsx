@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import AuthButtons from "./AuthButtons";
 import SearchBar from "./SearchBar";
 
 export default function SiteHeader() {
@@ -36,8 +37,11 @@ export default function SiteHeader() {
             </Link>
           </nav>
         </div>
-        <div className="w-40 sm:w-72">
-          <SearchBar />
+        <div className="flex items-center gap-4">
+          <div className="w-32 sm:w-64">
+            <SearchBar />
+          </div>
+          <AuthButtons />
         </div>
       </div>
     </header>
