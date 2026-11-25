@@ -11,6 +11,7 @@ const items: CatalogItem[] = [
     backdropPath: null,
     overview: "",
     year: "2020",
+    rating: 7.5,
   },
 ];
 

@@ -11,6 +11,7 @@ const items: CatalogItem[] = [
     backdropPath: null,
     overview: "",
     year: "2020",
+    rating: 8.4,
   },
   {
     id: 2,
@@ -20,6 +21,7 @@ const items: CatalogItem[] = [
     backdropPath: null,
     overview: "",
     year: "2021",
+    rating: null,
   },
 ];
 

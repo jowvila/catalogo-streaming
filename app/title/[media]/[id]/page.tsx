@@ -2,6 +2,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import JustWatchAttribution from "@/components/JustWatchAttribution";
 import ProviderList from "@/components/ProviderList";
+import RatingBadge from "@/components/RatingBadge";
 import { posterUrl } from "@/lib/images";
 import { getDetails, getWatchProviders } from "@/lib/tmdb";
 import type { MediaType } from "@/lib/tmdb-types";
@@ -68,6 +69,12 @@ export default async function TitlePage({
                 <>
                   <span className="text-zinc-500">•</span>
                   <span>{details.year}</span>
+                </>
+              )}
+              {details.rating != null && (
+                <>
+                  <span className="text-zinc-500">•</span>
+                  <RatingBadge value={details.rating} />
                 </>
               )}
             </div>

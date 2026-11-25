@@ -8,6 +8,8 @@ export interface CatalogItem {
   backdropPath: string | null;
   overview: string;
   year: string | null;
+  /** Nota média do público no TMDB (0–10), ou null quando ainda não há votos. */
+  rating: number | null;
 }
 
 export interface TitleDetails {
@@ -18,6 +20,8 @@ export interface TitleDetails {
   posterPath: string | null;
   backdropPath: string | null;
   year: string | null;
+  /** Nota média do público no TMDB (0–10), ou null quando ainda não há votos. */
+  rating: number | null;
 }
 
 export interface Provider {

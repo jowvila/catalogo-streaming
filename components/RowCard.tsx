@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import RatingBadge from "@/components/RatingBadge";
 import { posterUrl } from "@/lib/images";
 import type { CatalogItem } from "@/lib/tmdb-types";
 
@@ -25,6 +26,13 @@ export default function RowCard({ item }: { item: CatalogItem }) {
         </div>
       )}
       <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent" />
+      {item.rating != null && (
+        <RatingBadge
+          value={item.rating}
+          size="sm"
+          className="absolute left-2 top-2 z-10"
+        />
+      )}
       <div className="absolute inset-x-0 bottom-0 p-2.5">
         <div className="line-clamp-1 text-sm font-semibold text-white drop-shadow-md">
           {item.title}

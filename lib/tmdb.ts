@@ -22,6 +22,7 @@ interface RawItem {
   first_air_date?: string;
   media_type?: string;
   overview?: string;
+  vote_average?: number;
 }
 
 interface RawProvider {
@@ -62,6 +63,13 @@ function yearOf(date?: string): string | null {
   return date && date.length >= 4 ? date.slice(0, 4) : null;
 }
 
+/** Arredonda a nota do TMDB para uma casa decimal; 0 ou ausente vira null (sem votos). */
+function ratingOf(vote?: number): number | null {
+  return typeof vote === "number" && vote > 0
+    ? Math.round(vote * 10) / 10
+    : null;
+}
+
 function toCatalogItem(raw: RawItem, media: MediaType): CatalogItem {
   return {
     id: raw.id,
@@ -71,6 +79,7 @@ function toCatalogItem(raw: RawItem, media: MediaType): CatalogItem {
     backdropPath: raw.backdrop_path ?? null,
     overview: raw.overview ?? "",
     year: yearOf(raw.release_date ?? raw.first_air_date),
+    rating: ratingOf(raw.vote_average),
   };
 }
 
@@ -117,6 +126,7 @@ export async function getDetails(
     posterPath: raw.poster_path ?? null,
     backdropPath: raw.backdrop_path ?? null,
     year: yearOf(raw.release_date ?? raw.first_air_date),
+    rating: ratingOf(raw.vote_average),
   };
 }
 

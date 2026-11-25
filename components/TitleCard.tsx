@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import RatingBadge from "@/components/RatingBadge";
 import { posterUrl } from "@/lib/images";
 import type { CatalogItem } from "@/lib/tmdb-types";
 
@@ -23,6 +24,13 @@ export default function TitleCard({ item }: { item: CatalogItem }) {
           <div className="flex h-full items-center justify-center p-2 text-center text-xs text-zinc-500">
             Sem pôster
           </div>
+        )}
+        {item.rating != null && (
+          <RatingBadge
+            value={item.rating}
+            size="sm"
+            className="absolute left-1.5 top-1.5 z-10"
+          />
         )}
       </div>
       <div className="mt-1 line-clamp-1 text-xs text-zinc-300">{item.title}</div>

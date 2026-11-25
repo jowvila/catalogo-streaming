@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import RatingBadge from "@/components/RatingBadge";
 import { posterUrl } from "@/lib/images";
 import type { CatalogItem } from "@/lib/tmdb-types";
 
@@ -46,6 +47,12 @@ export default function Hero({ item }: { item: CatalogItem }) {
               <>
                 <span className="text-zinc-500">•</span>
                 <span>{item.year}</span>
+              </>
+            )}
+            {item.rating != null && (
+              <>
+                <span className="text-zinc-500">•</span>
+                <RatingBadge value={item.rating} />
               </>
             )}
           </div>

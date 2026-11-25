@@ -39,6 +39,7 @@ test("getPopular monta a URL com region=BR, language=pt-BR e Bearer", async () =
         backdrop_path: "/b.jpg",
         overview: "Uma sinopse.",
         release_date: "2020-05-01",
+        vote_average: 8.456,
       },
     ],
   });
@@ -58,7 +59,22 @@ test("getPopular monta a URL com region=BR, language=pt-BR e Bearer", async () =
     backdropPath: "/b.jpg",
     overview: "Uma sinopse.",
     year: "2020",
+    rating: 8.5,
   });
+});
+
+test("ratingOf arredonda para uma casa e vira null sem votos", async () => {
+  mockFetchOnce({
+    results: [
+      { id: 1, title: "Com nota", vote_average: 7.04 },
+      { id: 2, title: "Sem votos", vote_average: 0 },
+      { id: 3, title: "Sem campo" },
+    ],
+  });
+  const items = await getPopular("movie");
+  expect(items[0].rating).toBe(7);
+  expect(items[1].rating).toBeNull();
+  expect(items[2].rating).toBeNull();
 });
 
 test("getTrending busca /trending/all/week e mapeia só filmes e séries", async () => {
