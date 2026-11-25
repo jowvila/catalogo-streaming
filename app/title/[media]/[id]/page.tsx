@@ -1,13 +1,36 @@
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import JustWatchAttribution from "@/components/JustWatchAttribution";
+import MarkButton from "@/components/MarkButton";
 import ProviderList from "@/components/ProviderList";
 import RatingBadge from "@/components/RatingBadge";
+import { supabaseConfigured } from "@/lib/auth-routes";
 import { posterUrl } from "@/lib/images";
+import { createClient } from "@/lib/supabase/server";
 import { getDetails, getWatchProviders } from "@/lib/tmdb";
+import type { Status } from "@/lib/lists-types";
 import type { MediaType } from "@/lib/tmdb-types";
 
 export const dynamic = "force-dynamic";
+
+async function getMark(
+  mediaType: MediaType,
+  tmdbId: number,
+): Promise<{ loggedIn: boolean; status: Status | null }> {
+  if (!supabaseConfigured()) return { loggedIn: false, status: null };
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) return { loggedIn: false, status: null };
+  const { data } = await supabase
+    .from("list_items")
+    .select("status")
+    .eq("tmdb_id", tmdbId)
+    .eq("media_type", mediaType)
+    .maybeSingle();
+  return { loggedIn: true, status: (data?.status as Status) ?? null };
+}
 
 export default async function TitlePage({
   params,
@@ -20,9 +43,10 @@ export default async function TitlePage({
   const numericId = Number(id);
   if (!Number.isInteger(numericId) || numericId <= 0) notFound();
 
-  const [details, providers] = await Promise.all([
+  const [details, providers, mark] = await Promise.all([
     getDetails(mediaType, numericId),
     getWatchProviders(mediaType, numericId),
+    getMark(mediaType, numericId),
   ]);
   const poster = posterUrl(details.posterPath, "w342");
   const backdrop = posterUrl(details.backdropPath, "w1280");
@@ -77,6 +101,21 @@ export default async function TitlePage({
                   <RatingBadge value={details.rating} />
                 </>
               )}
+            </div>
+            <div className="mt-4 flex items-center gap-3">
+              <MarkButton
+                item={{
+                  tmdbId: numericId,
+                  mediaType,
+                  title: details.title,
+                  posterPath: details.posterPath,
+                }}
+                current={mark.status}
+                loggedIn={mark.loggedIn}
+              />
+              <span className="text-sm text-zinc-400">
+                {mark.loggedIn ? "Minha lista" : "Entre para marcar"}
+              </span>
             </div>
           </div>
         </div>
