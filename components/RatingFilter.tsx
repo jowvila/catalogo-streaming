@@ -12,6 +12,7 @@ export default function RatingFilter({ active }: { active: Nota | null }) {
       <span className="mr-1 text-sm text-zinc-400">Nota:</span>
       <Link
         href="/"
+        scroll={false}
         aria-current={active === null ? "page" : undefined}
         className={`${base} ${active === null ? on : off}`}
       >
@@ -21,6 +22,7 @@ export default function RatingFilter({ active }: { active: Nota | null }) {
         <Link
           key={n}
           href={`/?nota=${n}`}
+          scroll={false}
           aria-current={active === n ? "page" : undefined}
           className={`${base} ${active === n ? on : off}`}
         >
