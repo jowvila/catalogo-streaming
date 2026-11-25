@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState, useTransition } from "react";
 import { removeAction, setStatusAction } from "@/app/actions/lists";
 import { STATUS_LABELS, type Status } from "@/lib/lists-types";
@@ -24,11 +25,12 @@ export default function MarkButton({
 }) {
   const [open, setOpen] = useState(false);
   const [pending, startTransition] = useTransition();
+  const pathname = usePathname();
 
   if (!loggedIn) {
     return (
       <Link
-        href="/login"
+        href={`/login?redirect=${encodeURIComponent(pathname)}`}
         aria-label="Entrar para marcar"
         className="flex h-8 w-8 items-center justify-center rounded-full bg-black/60 text-lg text-white ring-1 ring-white/30 backdrop-blur-sm hover:bg-black/80"
       >

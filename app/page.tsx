@@ -6,7 +6,12 @@ import TitleGrid from "@/components/TitleGrid";
 import TitleRow from "@/components/TitleRow";
 import { supabaseConfigured } from "@/lib/auth-routes";
 import { getMyList, getMyStatuses } from "@/lib/lists";
-import { parseLista, STATUS_LABELS, type Status } from "@/lib/lists-types";
+import {
+  parseLista,
+  STATUS_LABELS,
+  STATUS_PARAM,
+  type Status,
+} from "@/lib/lists-types";
 import { hasResults, parseNota } from "@/lib/rating-filter";
 import { createClient } from "@/lib/supabase/server";
 import { getPopular, getTopRated, getTrending } from "@/lib/tmdb";
@@ -47,7 +52,10 @@ export default async function Home({
     if (!loggedIn) {
       content = (
         <p className="py-12 text-center text-zinc-400">
-          <Link href="/login" className="font-medium text-white underline">
+          <Link
+            href={`/login?redirect=${encodeURIComponent(`/?lista=${STATUS_PARAM[lista]}`)}`}
+            className="font-medium text-white underline"
+          >
             Entre
           </Link>{" "}
           para ver sua lista de {STATUS_LABELS[lista].toLowerCase()}.

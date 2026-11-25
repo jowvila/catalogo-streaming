@@ -1,14 +1,12 @@
-"use client";
+import LoginForm from "@/components/LoginForm";
+import { safeRedirect } from "@/lib/auth-routes";
 
-import { createClient } from "@/lib/supabase/client";
-
-export default function LoginPage() {
-  async function signInWithGoogle() {
-    await createClient().auth.signInWithOAuth({
-      provider: "google",
-      options: { redirectTo: `${window.location.origin}/auth/callback` },
-    });
-  }
+export default async function LoginPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+}) {
+  const redirect = safeRedirect((await searchParams).redirect);
 
   return (
     <main className="mx-auto flex min-h-[60vh] max-w-sm flex-col items-center justify-center px-4 py-12 text-center">
@@ -16,13 +14,7 @@ export default function LoginPage() {
       <p className="mt-2 text-sm text-zinc-400">
         Entre com o Google para montar suas listas de filmes e séries.
       </p>
-      <button
-        type="button"
-        onClick={() => void signInWithGoogle()}
-        className="mt-6 w-full rounded-md bg-white px-4 py-2.5 font-semibold text-black transition-colors hover:bg-white/85"
-      >
-        Entrar com Google
-      </button>
+      <LoginForm redirect={redirect} />
     </main>
   );
 }

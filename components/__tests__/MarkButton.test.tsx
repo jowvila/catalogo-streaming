@@ -7,6 +7,10 @@ vi.mock("@/app/actions/lists", () => ({
   removeAction: vi.fn(),
 }));
 
+vi.mock("next/navigation", () => ({
+  usePathname: () => "/title/movie/603",
+}));
+
 const ITEM = {
   tmdbId: 603,
   mediaType: "movie" as const,
@@ -26,10 +30,10 @@ test("MarkButton marca a opção do estado atual", () => {
   );
 });
 
-test("MarkButton deslogado leva ao login", () => {
+test("MarkButton deslogado leva ao login mantendo a origem", () => {
   render(<MarkButton item={ITEM} current={null} loggedIn={false} />);
   expect(screen.getByRole("link", { name: /entrar/i })).toHaveAttribute(
     "href",
-    "/login",
+    "/login?redirect=%2Ftitle%2Fmovie%2F603",
   );
 });

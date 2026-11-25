@@ -1,5 +1,15 @@
 import { afterEach, expect, test } from "vitest";
-import { supabaseConfigured } from "@/lib/auth-routes";
+import { safeRedirect, supabaseConfigured } from "@/lib/auth-routes";
+
+test("safeRedirect mantém caminhos internos e rejeita externos", () => {
+  expect(safeRedirect("/title/movie/1")).toBe("/title/movie/1");
+  expect(safeRedirect("/?lista=quero")).toBe("/?lista=quero");
+  expect(safeRedirect(null)).toBe("/");
+  expect(safeRedirect(undefined)).toBe("/");
+  expect(safeRedirect("http://evil.com")).toBe("/");
+  expect(safeRedirect("//evil.com")).toBe("/");
+  expect(safeRedirect(["/x"])).toBe("/");
+});
 
 const OLD_ENV = process.env;
 afterEach(() => {
