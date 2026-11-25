@@ -7,3 +7,7 @@ export function parseNota(value: string | string[] | undefined): Nota | null {
   const n = Number(value);
   return (RATING_PRESETS as readonly number[]).includes(n) ? (n as Nota) : null;
 }
+
+export function hasResults<T>(...lists: T[][]): boolean {
+  return lists.some((list) => list.length > 0);
+}
