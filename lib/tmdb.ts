@@ -91,6 +91,21 @@ export async function getPopular(media: MediaType): Promise<CatalogItem[]> {
   return data.results.map((raw) => toCatalogItem(raw, media));
 }
 
+export async function getTopRated(
+  media: MediaType,
+  minRating: number,
+): Promise<CatalogItem[]> {
+  const minVotes = media === "movie" ? "300" : "100";
+  const data = await tmdbGet<{ results: RawItem[] }>(`/discover/${media}`, {
+    "vote_average.gte": String(minRating),
+    "vote_count.gte": minVotes,
+    sort_by: "vote_average.desc",
+    watch_region: "BR",
+    page: "1",
+  });
+  return data.results.map((raw) => toCatalogItem(raw, media));
+}
+
 export async function getTrending(
   window: "day" | "week" = "week",
 ): Promise<CatalogItem[]> {

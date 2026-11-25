@@ -2,6 +2,7 @@ import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import {
   getDetails,
   getPopular,
+  getTopRated,
   getTrending,
   getWatchProviders,
   posterUrl,
@@ -75,6 +76,35 @@ test("ratingOf arredonda para uma casa e vira null sem votos", async () => {
   expect(items[0].rating).toBe(7);
   expect(items[1].rating).toBeNull();
   expect(items[2].rating).toBeNull();
+});
+
+test("getTopRated monta /discover com nota mínima, votos, ordenação e BR", async () => {
+  const fetchMock = mockFetchOnce({
+    results: [
+      {
+        id: 7,
+        title: "Bem avaliado",
+        poster_path: "/p.jpg",
+        backdrop_path: "/b.jpg",
+        vote_average: 8.7,
+      },
+    ],
+  });
+  const items = await getTopRated("movie", 8);
+  const s = String(fetchMock.mock.calls[0][0]);
+  expect(s).toContain("/discover/movie");
+  expect(s).toContain("vote_average.gte=8");
+  expect(s).toContain("sort_by=vote_average.desc");
+  expect(s).toContain("watch_region=BR");
+  expect(s).toContain("vote_count.gte=300");
+  expect(items[0].id).toBe(7);
+  expect(items[0].rating).toBe(8.7);
+});
+
+test("getTopRated usa vote_count.gte=100 para séries", async () => {
+  const fetchMock = mockFetchOnce({ results: [] });
+  await getTopRated("tv", 9);
+  expect(String(fetchMock.mock.calls[0][0])).toContain("vote_count.gte=100");
 });
 
 test("getTrending busca /trending/all/week e mapeia só filmes e séries", async () => {
