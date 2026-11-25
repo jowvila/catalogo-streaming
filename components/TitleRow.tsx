@@ -2,14 +2,19 @@
 
 import { useRef } from "react";
 import RowCard from "./RowCard";
+import { statusKey, type Status } from "@/lib/lists-types";
 import type { CatalogItem } from "@/lib/tmdb-types";
 
 export default function TitleRow({
   title,
   items,
+  loggedIn,
+  statuses,
 }: {
   title: string;
   items: CatalogItem[];
+  loggedIn?: boolean;
+  statuses?: Record<string, Status>;
 }) {
   const trackRef = useRef<HTMLDivElement>(null);
 
@@ -17,7 +22,8 @@ export default function TitleRow({
 
   const scrollBy = (direction: number) => {
     const el = trackRef.current;
-    if (el) el.scrollBy({ left: direction * el.clientWidth * 0.82, behavior: "smooth" });
+    if (el)
+      el.scrollBy({ left: direction * el.clientWidth * 0.82, behavior: "smooth" });
   };
 
   return (
@@ -43,7 +49,11 @@ export default function TitleRow({
               key={`${item.mediaType}-${item.id}`}
               className="w-[44vw] max-w-[260px] shrink-0 sm:w-56"
             >
-              <RowCard item={item} />
+              <RowCard
+                item={item}
+                loggedIn={loggedIn}
+                status={statuses?.[statusKey(item.mediaType, item.id)] ?? null}
+              />
             </div>
           ))}
         </div>

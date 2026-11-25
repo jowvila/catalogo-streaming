@@ -1,10 +1,18 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { statusKey } from "@/lib/lists-types";
+import { parseLista, statusKey } from "@/lib/lists-types";
 
 test("statusKey compõe media:id", () => {
   expect(statusKey("movie", 603)).toBe("movie:603");
   expect(statusKey("tv", 42)).toBe("tv:42");
+});
+
+test("parseLista mapeia quero/assisti e rejeita o resto", () => {
+  expect(parseLista("quero")).toBe("want");
+  expect(parseLista("assisti")).toBe("watched");
+  expect(parseLista("foo")).toBeNull();
+  expect(parseLista(undefined)).toBeNull();
+  expect(parseLista(["quero"])).toBeNull();
 });
 
 test("a migration troca status via ON CONFLICT sem duplicar e só tem want/watched", () => {
