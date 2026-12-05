@@ -15,7 +15,7 @@ export default function RowCard({
   loggedIn?: boolean;
   status?: Status | null;
 }) {
-  const img = posterUrl(item.backdropPath ?? item.posterPath, "w500");
+  const img = posterUrl(item.backdropPath ?? item.posterPath, "w780");
 
   return (
     <div className="group/card relative">
