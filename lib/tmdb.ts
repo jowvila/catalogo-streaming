@@ -91,6 +91,44 @@ export async function getPopular(media: MediaType): Promise<CatalogItem[]> {
   return data.results.map((raw) => toCatalogItem(raw, media));
 }
 
+export interface RawVideo {
+  key: string;
+  site: string;
+  type: string;
+  official: boolean;
+  iso_639_1?: string;
+}
+
+export function pickTrailerKey(videos: RawVideo[]): string | null {
+  const candidates = videos.filter(
+    (v) =>
+      v.site === "YouTube" && (v.type === "Trailer" || v.type === "Teaser"),
+  );
+  if (candidates.length === 0) return null;
+  const score = (v: RawVideo) =>
+    (v.official ? 4 : 0) +
+    (v.type === "Trailer" ? 2 : 0) +
+    (v.iso_639_1 === "pt" ? 1 : 0);
+  let best = candidates[0];
+  for (const v of candidates) {
+    if (score(v) > score(best)) best = v;
+  }
+  return best.key;
+}
+
+export async function getTrailer(
+  media: MediaType,
+  id: number,
+): Promise<string | null> {
+  const data = await tmdbGet<{ results: RawVideo[] }>(`/${media}/${id}/videos`);
+  const fromPt = pickTrailerKey(data.results);
+  if (fromPt) return fromPt;
+  const all = await tmdbGet<{ results: RawVideo[] }>(`/${media}/${id}/videos`, {
+    language: "en-US",
+  });
+  return pickTrailerKey(all.results);
+}
+
 export async function getTopRated(
   media: MediaType,
   minRating: number,

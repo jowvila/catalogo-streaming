@@ -3,11 +3,22 @@ import {
   getDetails,
   getPopular,
   getTopRated,
+  getTrailer,
   getTrending,
   getWatchProviders,
+  pickTrailerKey,
   posterUrl,
+  type RawVideo,
 } from "@/lib/tmdb";
 import { TmdbError } from "@/lib/tmdb-types";
+
+const vid = (o: Partial<RawVideo>): RawVideo => ({
+  key: "k",
+  site: "YouTube",
+  type: "Trailer",
+  official: false,
+  ...o,
+});
 
 const OLD_ENV = process.env;
 
@@ -76,6 +87,42 @@ test("ratingOf arredonda para uma casa e vira null sem votos", async () => {
   expect(items[0].rating).toBe(7);
   expect(items[1].rating).toBeNull();
   expect(items[2].rating).toBeNull();
+});
+
+test("pickTrailerKey prefere oficial, depois Trailer, depois pt-BR", () => {
+  expect(
+    pickTrailerKey([vid({ key: "a", official: false }), vid({ key: "b", official: true })]),
+  ).toBe("b");
+  expect(
+    pickTrailerKey([
+      vid({ key: "t", type: "Teaser", official: true }),
+      vid({ key: "r", type: "Trailer", official: true }),
+    ]),
+  ).toBe("r");
+  expect(
+    pickTrailerKey([
+      vid({ key: "en", iso_639_1: "en", official: true }),
+      vid({ key: "pt", iso_639_1: "pt", official: true }),
+    ]),
+  ).toBe("pt");
+});
+
+test("pickTrailerKey ignora não-YouTube e tipos irrelevantes, e devolve null sem candidato", () => {
+  expect(
+    pickTrailerKey([vid({ key: "x", site: "Vimeo" }), vid({ key: "y", type: "Featurette" })]),
+  ).toBeNull();
+  expect(pickTrailerKey([])).toBeNull();
+});
+
+test("getTrailer busca /videos e devolve a key escolhida", async () => {
+  const fetchMock = mockFetchOnce({
+    results: [
+      { key: "ZZZ", site: "YouTube", type: "Trailer", official: true, iso_639_1: "pt" },
+    ],
+  });
+  const key = await getTrailer("movie", 603);
+  expect(String(fetchMock.mock.calls[0][0])).toContain("/movie/603/videos");
+  expect(key).toBe("ZZZ");
 });
 
 test("getTopRated monta /discover com nota mínima, votos, ordenação e BR", async () => {
