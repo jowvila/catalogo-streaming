@@ -24,8 +24,8 @@ export default function TrailerButton({
 
   const btn =
     variant === "hero"
-      ? "inline-flex items-center gap-2 rounded-md bg-white/15 px-6 py-2.5 font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/25"
-      : "inline-flex items-center gap-2 rounded-md border border-white/20 px-4 py-2 text-sm font-medium transition-colors hover:bg-white/10";
+      ? "inline-flex items-center gap-2 rounded-md bg-white/15 px-6 py-2.5 font-semibold text-white backdrop-blur-sm transition hover:bg-white/25 active:scale-[0.97] motion-reduce:active:scale-100"
+      : "inline-flex items-center gap-2 rounded-md border border-white/20 px-4 py-2 text-sm font-medium transition hover:bg-white/10 active:scale-[0.97] motion-reduce:active:scale-100";
 
   return (
     <>

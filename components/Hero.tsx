@@ -71,13 +71,13 @@ export default function Hero({
           <div className="mt-6 flex flex-wrap gap-3">
             <Link
               href={href}
-              className="inline-flex items-center gap-2 rounded-md bg-white px-6 py-2.5 font-semibold text-black transition-colors hover:bg-white/85"
+              className="inline-flex items-center gap-2 rounded-md bg-white px-6 py-2.5 font-semibold text-black transition hover:bg-white/85 active:scale-[0.97] motion-reduce:active:scale-100"
             >
               <span aria-hidden="true">▶</span> Ver detalhes
             </Link>
             <Link
               href={href}
-              className="inline-flex items-center gap-2 rounded-md bg-white/15 px-6 py-2.5 font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/25"
+              className="inline-flex items-center gap-2 rounded-md bg-white/15 px-6 py-2.5 font-semibold text-white backdrop-blur-sm transition hover:bg-white/25 active:scale-[0.97] motion-reduce:active:scale-100"
             >
               <span aria-hidden="true">ⓘ</span> Mais informações
             </Link>

@@ -58,7 +58,7 @@ export default function MarkButton({
         aria-haspopup="menu"
         aria-expanded={open}
         onClick={() => setOpen((o) => !o)}
-        className={`flex h-8 w-8 items-center justify-center rounded-full text-lg ring-1 backdrop-blur-sm transition-colors ${
+        className={`flex h-8 w-8 items-center justify-center rounded-full text-lg ring-1 backdrop-blur-sm transition hover:brightness-110 active:scale-90 motion-reduce:active:scale-100 ${
           current
             ? "bg-white text-black ring-white"
             : "bg-black/60 text-white ring-white/30 hover:bg-black/80"
