@@ -120,13 +120,13 @@ export async function getTrailer(
   media: MediaType,
   id: number,
 ): Promise<string | null> {
-  const data = await tmdbGet<{ results: RawVideo[] }>(`/${media}/${id}/videos`);
-  const fromPt = pickTrailerKey(data.results);
-  if (fromPt) return fromPt;
-  const all = await tmdbGet<{ results: RawVideo[] }>(`/${media}/${id}/videos`, {
-    language: "en-US",
-  });
-  return pickTrailerKey(all.results);
+  const [pt, en] = await Promise.all([
+    tmdbGet<{ results: RawVideo[] }>(`/${media}/${id}/videos`),
+    tmdbGet<{ results: RawVideo[] }>(`/${media}/${id}/videos`, {
+      language: "en-US",
+    }),
+  ]);
+  return pickTrailerKey([...pt.results, ...en.results]);
 }
 
 export async function getTopRated(

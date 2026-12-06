@@ -125,6 +125,31 @@ test("getTrailer busca /videos e devolve a key escolhida", async () => {
   expect(key).toBe("ZZZ");
 });
 
+test("getTrailer prefere trailer oficial (en) a teaser pt-BR, sem curto-circuito", async () => {
+  const fn = vi
+    .fn()
+    .mockResolvedValueOnce({
+      ok: true,
+      status: 200,
+      json: async () => ({
+        results: [
+          { key: "ptteaser", site: "YouTube", type: "Teaser", official: false, iso_639_1: "pt" },
+        ],
+      }),
+    })
+    .mockResolvedValueOnce({
+      ok: true,
+      status: 200,
+      json: async () => ({
+        results: [
+          { key: "enofficial", site: "YouTube", type: "Trailer", official: true, iso_639_1: "en" },
+        ],
+      }),
+    });
+  vi.stubGlobal("fetch", fn);
+  expect(await getTrailer("movie", 1)).toBe("enofficial");
+});
+
 test("getTopRated monta /discover com nota mínima, votos, ordenação e BR", async () => {
   const fetchMock = mockFetchOnce({
     results: [
