@@ -4,10 +4,11 @@ import JustWatchAttribution from "@/components/JustWatchAttribution";
 import MarkButton from "@/components/MarkButton";
 import ProviderList from "@/components/ProviderList";
 import RatingBadge from "@/components/RatingBadge";
+import TrailerButton from "@/components/TrailerButton";
 import { supabaseConfigured } from "@/lib/auth-routes";
 import { posterUrl } from "@/lib/images";
 import { createClient } from "@/lib/supabase/server";
-import { getDetails, getWatchProviders } from "@/lib/tmdb";
+import { getDetails, getTrailer, getWatchProviders } from "@/lib/tmdb";
 import type { Status } from "@/lib/lists-types";
 import type { MediaType } from "@/lib/tmdb-types";
 
@@ -43,10 +44,11 @@ export default async function TitlePage({
   const numericId = Number(id);
   if (!Number.isInteger(numericId) || numericId <= 0) notFound();
 
-  const [details, providers, mark] = await Promise.all([
+  const [details, providers, mark, trailerKey] = await Promise.all([
     getDetails(mediaType, numericId),
     getWatchProviders(mediaType, numericId),
     getMark(mediaType, numericId),
+    getTrailer(mediaType, numericId),
   ]);
   const poster = posterUrl(details.posterPath, "w342");
   const backdrop = posterUrl(details.backdropPath, "w1280");
@@ -116,6 +118,7 @@ export default async function TitlePage({
               <span className="text-sm text-zinc-400">
                 {mark.loggedIn ? "Minha lista" : "Entre para marcar"}
               </span>
+              <TrailerButton youtubeKey={trailerKey} variant="detail" />
             </div>
           </div>
         </div>

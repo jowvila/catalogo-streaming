@@ -1,10 +1,17 @@
 import Image from "next/image";
 import Link from "next/link";
 import RatingBadge from "@/components/RatingBadge";
+import TrailerButton from "@/components/TrailerButton";
 import { posterUrl } from "@/lib/images";
 import type { CatalogItem } from "@/lib/tmdb-types";
 
-export default function Hero({ item }: { item: CatalogItem }) {
+export default function Hero({
+  item,
+  youtubeKey = null,
+}: {
+  item: CatalogItem;
+  youtubeKey?: string | null;
+}) {
   const backdrop = posterUrl(item.backdropPath, "w1280");
   const href = `/title/${item.mediaType}/${item.id}`;
 
@@ -74,6 +81,7 @@ export default function Hero({ item }: { item: CatalogItem }) {
             >
               <span aria-hidden="true">ⓘ</span> Mais informações
             </Link>
+            <TrailerButton youtubeKey={youtubeKey} variant="hero" />
           </div>
         </div>
       </div>

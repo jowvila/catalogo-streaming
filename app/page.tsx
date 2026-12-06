@@ -14,7 +14,7 @@ import {
 } from "@/lib/lists-types";
 import { hasResults, parseNota } from "@/lib/rating-filter";
 import { createClient } from "@/lib/supabase/server";
-import { getPopular, getTopRated, getTrending } from "@/lib/tmdb";
+import { getPopular, getTopRated, getTrailer, getTrending } from "@/lib/tmdb";
 
 export const dynamic = "force-dynamic";
 
@@ -45,6 +45,9 @@ export default async function Home({
     getTrending("week"),
   ]);
   const featured = trending.find((item) => item.backdropPath) ?? trending[0];
+  const heroTrailer = featured
+    ? await getTrailer(featured.mediaType, featured.id)
+    : null;
   const { loggedIn, statuses } = session;
 
   let content;
@@ -136,7 +139,7 @@ export default async function Home({
 
   return (
     <div className="pb-12">
-      {featured && <Hero item={featured} />}
+      {featured && <Hero item={featured} youtubeKey={heroTrailer} />}
       <div className="relative z-10 -mt-8 flex flex-col gap-6 sm:-mt-12">
         <div className="flex flex-col gap-4 px-4 sm:px-6">
           <HomeTabs active={lista} />
